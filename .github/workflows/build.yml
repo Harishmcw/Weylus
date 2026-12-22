@@ -112,12 +112,12 @@ jobs:
         rustup target add aarch64-pc-windows-gnullvm
       shell: bash
     - name: Build
-      # link libc++ statically, fltk-sys links it dynamically on gnullvm targets
+      # link libc++ and libunwind statically, otherwise their DLLs are needed at runtime
       run: cargo build --target aarch64-pc-windows-gnullvm --release && cd target/aarch64-pc-windows-gnullvm/release && zip weylus-windows-arm64.zip weylus.exe
       shell: bash
       env:
         CARGO_TARGET_AARCH64_PC_WINDOWS_GNULLVM_LINKER: aarch64-w64-mingw32-clang
-        CARGO_TARGET_AARCH64_PC_WINDOWS_GNULLVM_RUSTFLAGS: -l static:-bundle,+verbatim=libc++.a
+        CARGO_TARGET_AARCH64_PC_WINDOWS_GNULLVM_RUSTFLAGS: -l static:-bundle,+verbatim=libc++.a -l static:-bundle,+verbatim=libunwind.a
     - name: Artifacts1
       uses: actions/upload-artifact@v6
       with:
